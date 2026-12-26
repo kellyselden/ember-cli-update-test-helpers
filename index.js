@@ -1,9 +1,8 @@
-'use strict';
 
-const { promisify } = require('util');
+const { promisify } = require('node:util');
 const newTmpDir = promisify(require('tmp').dir);
-const path = require('path');
-const fs = require('fs');
+const path = require('node:path');
+const fs = require('node:fs');
 const unlink = promisify(fs.unlink);
 
 function ember(args, options) {

@@ -1,4 +1,3 @@
-'use strict';
 
 const { describe } = require('./helpers/mocha');
 const { expect } = require('./helpers/chai');
@@ -8,10 +7,10 @@ const {
   prepareBlueprint,
   setUpBlueprintMocha,
 } = require('..');
-const { promisify } = require('util');
+const { promisify } = require('node:util');
 const newTmpDir = promisify(require('tmp').dir);
-const path = require('path');
-const fs = require('fs');
+const path = require('node:path');
+const fs = require('node:fs');
 const copyFile = promisify(fs.copyFile);
 const cpr = promisify(require('cpr'));
 
@@ -216,9 +215,8 @@ describe(function() {
   });
 
   describe(setUpBlueprintMocha, function() {
-    // eslint-disable-next-line mocha/no-setup-in-describe
     setUpBlueprintMocha.call(this, {
-      // eslint-disable-next-line mocha/no-setup-in-describe
+
       cwd: path.resolve(__dirname, 'fixtures/excluded-files'),
     });
 
